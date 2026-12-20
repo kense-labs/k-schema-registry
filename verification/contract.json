@@ -1,0 +1,8 @@
+{
+  "scope": "模式仓库客户端与版本目录，管理 subject/version 注册、不可变内容指纹与按版本或最新 (version=0) 检索，拒绝重复注册与缺失主题。",
+  "domain": "覆盖按指定版本检索、version=0 检索最新版、不存在主题与越界版本号共 32 组样本。",
+  "mutant": [
+    "if version == 0 {",
+    "if version == 999 {"
+  ]
+}
