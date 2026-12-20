@@ -1,6 +1,6 @@
 # k-schema-registry
 
-K0399 · 模式仓库客户端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0399 · 模式仓库客户端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 模式仓库客户端与版本目录，管理 subject/version 注册、不可变内容指纹与按版本或最新 (version=0) 检索，拒绝重复注册与缺失主题。
 
@@ -11,7 +11,7 @@ K0399 · 模式仓库客户端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_registry;`：
 
 ```sh
-k add kense-labs/k-schema-registry --version "^0.1.0"
+k add kense-labs/k-schema-registry --version "^0.1.1"
 k lock
 k audit
 ```
