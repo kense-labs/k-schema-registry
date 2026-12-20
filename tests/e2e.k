@@ -12,5 +12,8 @@ fn main() {
 
     let rc_m = schema_registry::fetch_schema(reg, "orders-value", 3, e);
     assert(rc_m == 2 && schema_registry::registry_diagnostic(rc_m) == "schema_not_found");
+    assert(schema_registry::register_schema(reg, "", "{bad}") == 0);
+    assert(schema_registry::fetch_schema(reg, "orders-value", -1, e) == 1);
+    assert(schema_registry::fetch_schema(reg, "missing-subject", 0, e) == 2);
     print("E2E OK");
 }
