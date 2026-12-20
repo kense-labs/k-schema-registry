@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_registry_core;
 
 import std;
 

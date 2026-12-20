@@ -1,7 +1,7 @@
 namespace schema_registry;
 
 import std;
-import .internal.core;
+import .internal.schema_registry_core;
 
 struct SchemaEntry {
     subject:     u8[..31] = "",
@@ -32,7 +32,7 @@ fn register_schema(reg: Registry&, subject: const u8[:], body: const u8[:]) -> i
         }
     }
     let next_ver = max_ver + 1;
-    let fp = core::schema_fp(body);
+    let fp = schema_registry_core::schema_fp(body);
     reg.entries[reg.count] = SchemaEntry { subject: subject, version: next_ver, body: body, fingerprint: fp };
     reg.count += 1;
     return next_ver;
