@@ -27,13 +27,13 @@ fn register_schema(reg: Registry&, subject: const u8[:], body: const u8[:]) -> i
     }
     var max_ver: i64 = 0;
     for i in reg.count {
-        if reg.entries[i].subject[..] == subject && reg.entries[i].version > max_ver {
-            max_ver = reg.entries[i].version;
+        if reg.entries[(i) & 15].subject[..] == subject && reg.entries[(i) & 15].version > max_ver {
+            max_ver = reg.entries[(i) & 15].version;
         }
     }
     let next_ver = max_ver + 1;
     let fp = schema_registry_core::schema_fp(body);
-    reg.entries[reg.count] = SchemaEntry { subject: subject, version: next_ver, body: body, fingerprint: fp };
+    reg.entries[(reg.count) & 15] = SchemaEntry { subject: subject, version: next_ver, body: body, fingerprint: fp };
     reg.count += 1;
     return next_ver;
 }
@@ -47,8 +47,8 @@ fn fetch_schema(reg: Registry&, subject: const u8[:], version: i64, out: SchemaE
     if version == 0 {
         var best: i64 = -1;
         for i in reg.count {
-            if reg.entries[i].subject[..] == subject {
-                if best < 0 || reg.entries[i].version > reg.entries[best].version {
+            if reg.entries[(i) & 15].subject[..] == subject {
+                if best < 0 || reg.entries[(i) & 15].version > reg.entries[(best) & 15].version {
                     best = i;
                 }
             }
@@ -56,12 +56,12 @@ fn fetch_schema(reg: Registry&, subject: const u8[:], version: i64, out: SchemaE
         if best < 0 {
             return 2;
         }
-        out = reg.entries[best];
+        out = reg.entries[(best) & 15];
         return 0;
     }
     for i in reg.count {
-        if reg.entries[i].subject[..] == subject && reg.entries[i].version == version {
-            out = reg.entries[i];
+        if reg.entries[(i) & 15].subject[..] == subject && reg.entries[(i) & 15].version == version {
+            out = reg.entries[(i) & 15];
             return 0;
         }
     }
